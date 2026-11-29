@@ -257,7 +257,7 @@ const SOURCE=loadEG16Data(), D=SOURCE.units, ASSETS=SOURCE.assets, byId=Object.f
 
 const $=x=>document.getElementById(x), app=$('app'); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}; const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-const DEFAULT_SHEET_URL = ''; // EG3_DEFAULT_URL
+const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyoRCTaeED8nrgj08oukB9DYeWJTo9Z6iciWQdWYBaZjIA_4WYkkkSMEPMEANS6YlcuaQ/exec'; // EG3_DEFAULT_URL
 const pristineHTML=()=> '<!doctype html>'+document.documentElement.outerHTML;
 let profile=load('eg3_profile',{name:'',class:'',code:''}), store=load('eg3_progress',{}), config=load('eg3_config',{url:DEFAULT_SHEET_URL}); let mode='home',current=null,tab='study',filter='all',quiz=null; let timer; if(DEFAULT_SHEET_URL){config.url=DEFAULT_SHEET_URL;save('eg3_config',config);}
 const pkey=()=>[profile.name.trim().toLowerCase(),profile.class.trim().toLowerCase(),profile.code.toUpperCase(),...(profile.sid?[profile.sid.trim().toLowerCase()]:[])].join('|')||'guest'; const answers=()=>store[pkey()]?.answers||{};
